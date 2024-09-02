@@ -1,3 +1,23 @@
+### LIMITE OFFSET: only take 5 results, starting from 4th 
+```Swift
+LIMIT 5 OFFSET 3
+```
+### Get first 3 letters 
+```Swift
+SUBSTRING(Name,1,3)
+```
+### Basic functions 
+```Swift
+LOWER()  --> lower case
+LENGTH() --> get the length of text 
+```
+### get "at least one character + % + first_name + _ + second_name + % + sth else"
+```Swift
+where attribute like BINARY CONCAT('%_\%%',first_name,'_',second_name, '%\%%');
+```
+```Swift
+GROUP_CONCAT(t.country SEPARATOR ';')
+```
 ### How to delete a row in the table: 
 ```Swift
 DELETE FROM employee where id ='st'
@@ -61,3 +81,4 @@ where r1.people > 100 and r1.people > 100 and r1.people > 100
 and ((r1.id+1 = r2.id and r2.id+1 = r3.id) or (r1.id+1 = r2.id and r2.id+1 = r3.id) or (r1.id+1 = r2.id and r2.id+1 = r3.id))
 group by 1,2,3
 ```
+
