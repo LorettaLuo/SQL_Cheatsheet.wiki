@@ -19,6 +19,14 @@ on a.id = b.id and a.date=date_add(b.1st_date, interval 1 day)
 where event_date < (SELECT MAX(event_date) FROM Events)
 	AND event_date >= (SELECT DATE_SUB((SELECT MAX(event_date) FROM Events), INTERVAL 7 DAY))
 ```
+>> alternative way: 
+```Swift:
+SELECT name, event_date
+FROM Events, (SELECT MAX(event_date) AS max_event_date FROM Events) AS max_event
+WHERE event_date < max_event.max_event_date
+AND event_date >= DATE_SUB(max_event.max_event_date, INTERVAL 7 DAY)
+ORDER BY event_date DESC;
+```
 4. Calculate Moving Avg:
 ```Swift
 AVG(volume) OVER (ORDER BY market_date DESC 
