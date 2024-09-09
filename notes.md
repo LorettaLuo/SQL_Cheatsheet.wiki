@@ -14,6 +14,12 @@ on a.id = b.id and a.date=date_add(b.1st_date, interval 1 day)
 3. Find the difference between 2 days: 
 * `WHERE t2.date = DATE_ADD(t1.date, INTERVAL 1 DAY) `
 * windows function: `(volume - LAG(volume) OVER (ORDER BY trade_date))`
+* Example: find previous 7 days & not include most recent day
+```Swift
+where event_date < (SELECT MAX(event_date) FROM Events)
+	AND event_date >= (
+    SELECT DATE(MAX(event_date), '-7 days') FROM Events)
+```
 4. Calculate Moving Avg:
 ```Swift
 AVG(volume) OVER (ORDER BY market_date DESC 
