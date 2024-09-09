@@ -2,7 +2,7 @@
 1. Time range: Trace back to 7 days
 `SELECT treat_date BETWEEN DATE_SUB(validate_date, INTERVAL 7 DAY) AND validate_date`
 ```Swift
-# example: calculate the 2nd day log in number：
+> example: calculate the 2nd day log in number：
 select count(a.id) from t
 join (select id, min(date) from t group by id) b 
 on a.id = b.id and a.date=date_add(b.1st_date, interval 1 day)
@@ -14,12 +14,12 @@ on a.id = b.id and a.date=date_add(b.1st_date, interval 1 day)
 3. Find the difference between 2 days: 
 * `WHERE t2.date = DATE_ADD(t1.date, INTERVAL 1 DAY) `
 * windows function: `(volume - LAG(volume) OVER (ORDER BY trade_date))`
-* Example: find previous 7 days & not include most recent day
+> Example: find previous 7 days & not include most recent day
 ```Swift
 where event_date < (SELECT MAX(event_date) FROM Events)
 	AND event_date >= (SELECT DATE_SUB((SELECT MAX(event_date) FROM Events), INTERVAL 7 DAY))
 ```
->> alternative way: 
+> Alternative way: 
 ```Swift:
 SELECT name, event_date
 FROM Events, (SELECT MAX(event_date) AS max_event_date FROM Events) AS max_event
@@ -57,7 +57,7 @@ or phone_number REGEXP '^\\(1\\)[0-9]{3}-[0-9]{3}-[0-9]{4}$'
 2. Calculate the accumulative sum
 * Way 1: windows functions
 * Ways 2: self join>> join t2 on t1.date >= t2.date 
-3. Example
+> Example
 ```Swift
 select r1.id, visit_date, people 
 from result r1, result r2, result r3
