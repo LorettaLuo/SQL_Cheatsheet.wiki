@@ -17,8 +17,7 @@ on a.id = b.id and a.date=date_add(b.1st_date, interval 1 day)
 * Example: find previous 7 days & not include most recent day
 ```Swift
 where event_date < (SELECT MAX(event_date) FROM Events)
-	AND event_date >= (
-    SELECT DATE(MAX(event_date), '-7 days') FROM Events)
+	AND event_date >= (SELECT DATE_SUB((SELECT MAX(event_date) FROM Events), INTERVAL 7 DAY))
 ```
 4. Calculate Moving Avg:
 ```Swift
