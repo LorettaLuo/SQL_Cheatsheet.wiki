@@ -81,4 +81,8 @@ where r1.people > 100 and r1.people > 100 and r1.people > 100
 and ((r1.id+1 = r2.id and r2.id+1 = r3.id) or (r1.id+1 = r2.id and r2.id+1 = r3.id) or (r1.id+1 = r2.id and r2.id+1 = r3.id))
 group by 1,2,3
 ```
-
+### Text extraction 
+```Swift
+where phone_number REGEXP '^1-[0-9]{3}-[0-9]{3}-[0-9]{4}$'
+or phone_number REGEXP '^\\(1\\)[0-9]{3}-[0-9]{3}-[0-9]{4}$'
+```
