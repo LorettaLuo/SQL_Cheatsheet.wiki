@@ -89,3 +89,20 @@ group by 1,2,3
 `TRUNCATE TABLE employee;`
 4. TRUNCATE vs ROUND: TRUNCATE remove fractional parts directly:
 `TRUNCATE(number, decimals)`
+
+## Recursive table 
+```Swift
+WITH RECURSIVE alarm_dates AS (
+    -- Base case: Start with the input date and its year
+    SELECT input_date AS alarm_date, EXTRACT(YEAR FROM input_date) AS alarm_year
+    FROM userInput
+    UNION ALL
+    -- Recursive case: Add 7 days to the previous alarm_date
+    SELECT alarm_date + INTERVAL 7 DAY, alarm_year
+    FROM alarm_dates
+    WHERE alarm_date + INTERVAL 7 DAY < CONCAT(alarm_year, '-12-31 23:59:59')
+)
+SELECT alarm_date
+FROM alarm_dates
+ORDER BY alarm_date ASC;
+```
