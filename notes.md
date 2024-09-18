@@ -10,7 +10,9 @@ on a.id = b.id and a.date=date_add(b.1st_date, interval 1 day)
 2. Format date 
 * `SELECT DATE_FORMAT('31-01-2021','%d-%m-%Y') as data_value`
 * `SELECT extract(year from transaction_date) = 2022)`
-* `SELECT Weekday(CURDATE())`
+* `SELECT Weekday(CURDATE())` >> get day of the week 
+* `to_char(visit_date,'Day')` >> get day of the week (Monday/Tuesday/Wednesday...)
+* `yesterday + INTERVAL '1 day' = today`
 3. Find the difference between 2 days: 
 * `WHERE t2.date = DATE_ADD(t1.date, INTERVAL 1 DAY) `
 * windows function: `(volume - LAG(volume) OVER (ORDER BY trade_date))`
@@ -28,6 +30,14 @@ AND event_date >= DATE_SUB(max_event.max_event_date, INTERVAL 7 DAY)
 ORDER BY event_date DESC;
 ```
 4. Calculate Moving Avg:
+```Swift
+# 7 day rolling average for each artist
+AVG(daily_listens) OVER (
+  PARTITION BY artist_id 
+  ORDER BY listen_date 
+  RANGE BETWEEN INTERVAL '6 days' PRECEDING AND CURRENT ROW
+) AS rolling_avg_listens
+```
 ```Swift
 AVG(volume) OVER (ORDER BY market_date DESC 
 RANGE BETWEEN '7 DAYS' PRECEDING AND '1 DAY' PROCEDING) as daily_avg
