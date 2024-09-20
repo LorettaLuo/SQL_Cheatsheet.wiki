@@ -117,3 +117,31 @@ FROM alarm_dates
 ORDER BY alarm_date ASC;
 ```
 example:  https://app.codesignal.com/arcade/db/time-river-revisited/G9zoZjTzk6JpJGFbd
+
+
+SQL:
+
+1.) Aggregation (sum vs. count, avg, etc....)
+
+2.) How would Select data from table A that is not in table B (they are looking for NOT EXISTS or a LEFT JOIN scenario here)
+
+3.) Union vs. Union all
+
+4.) Difference in JOINS (usually a real world example is asked here such as "You have a customers table and order table. What JOIN would you use to find all customers that had orders?"
+
+5.) Date manipulation (this is tricky, because each of these companies have asked varying levels of complexity. One question was asked "how to get the previous 6 months worth of data", another asked "How would you convert a DATETIME field to just DATE"
+
+6.) Inserting data into an already created table
+
+7.) Case statements (the questions were always a bit ambiguous here, but I was asked a case statement question in each interview)
+
+8.) Subquery or CTE related questions. They cared less about the answer, but more about how these are actually used
+
+9.) How to identify duplicates in a table? What about multiple tables?
+
+10.) Difference between WHERE and HAVING.
+
+11.) Windows Functions (LAG / LEAD here).
+
+BONUS QUESTIONS (this is a good way to stand out as a Data Analyst): How would you improve query performance / what would you do if a query is running slow? How would you improve Data Quality in this scenario?
+
