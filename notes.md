@@ -7,12 +7,16 @@ select count(a.id) from t
 join (select id, min(date) from t group by id) b 
 on a.id = b.id and a.date=date_add(b.1st_date, interval 1 day)
 ```
+> Typical example: 不同的汇率在规定的有效时间内，计算net sales
+https://www.youtube.com/watch?v=iqfSmy7Jhr8&list=PLt_np4tyN7RO9XgsyKhr5YOXK8LA7X85-&index=22 
 2. Format date 
 * `SELECT DATE_FORMAT('31-01-2021','%d-%m-%Y') as data_value`
+* `SELECT CAST(time_stamp as Date)` --- convert the timestamp to only date 
 * `SELECT extract(year from transaction_date) = 2022)`
 * `SELECT Weekday(CURDATE())` >> get day of the week 
 * `to_char(visit_date,'Day')` >> get day of the week (Monday/Tuesday/Wednesday...)
 * `yesterday + INTERVAL '1 day' = today`
+* `SELECT TIMESTAMPDIFF(SECOND,'2009-05-18','2009-07-29') from post_statistics`
 3. Find the difference between 2 days: 
 * `WHERE t2.date = DATE_ADD(t1.date, INTERVAL 1 DAY) `
 * windows function: `(volume - LAG(volume) OVER (ORDER BY trade_date))`
@@ -49,7 +53,7 @@ RANGE BETWEEN '7 DAYS' PRECEDING AND '1 DAY' PROCEDING) as daily_avg
 ## Text
 1. get "at least one character + % + first_name + _ + second_name + % + sth else"
 * `where attribute like BINARY CONCAT('%_\%%',first_name,'_',second_name, '%\%%')`
-2. combine columns using ;
+2. combine columns using ; 根据group来组合
 * `GROUP_CONCAT(t.country SEPARATOR ';')`
 3. Extract text:
 * `SELECT SUBSTRING(full_name, instr(full_name, ;;,1,1)-1) as first_name`
@@ -116,7 +120,14 @@ SELECT alarm_date
 FROM alarm_dates
 ORDER BY alarm_date ASC;
 ```
-example:  https://app.codesignal.com/arcade/db/time-river-revisited/G9zoZjTzk6JpJGFbd
+1. example1: https://app.codesignal.com/arcade/db/time-river-revisited/G9zoZjTzk6JpJGFbd
+2. example2: https://www.youtube.com/watch?v=GehlfkaOIXo&list=PLt_np4tyN7RO9XgsyKhr5YOXK8LA7X85-&index=39
+## Pivot
+example: https://www.youtube.com/watch?v=rb7jZGqCgwk&list=PLt_np4tyN7RO9XgsyKhr5YOXK8LA7X85-&index=19
+
+## Python：
+1. 每行少一个单词：
+https://www.youtube.com/watch?v=WJVBwoX2tVQ&list=PLt_np4tyN7RO9XgsyKhr5YOXK8LA7X85-&index=33
 
 
 SQL:
@@ -144,4 +155,6 @@ SQL:
 11.) Windows Functions (LAG / LEAD here).
 
 BONUS QUESTIONS (this is a good way to stand out as a Data Analyst): How would you improve query performance / what would you do if a query is running slow? How would you improve Data Quality in this scenario?
+
+
 
